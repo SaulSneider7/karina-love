@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Ti ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, #ff4d6d, #590d22);
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            max-width: 600px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: none;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 15px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ffb3c1;
+            color: #590d22;
+            font-size: 1rem;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        /* corazones */
+        .heart {
+            position: fixed;
+            color: #ffccd5;
+            animation: fall 6s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh)
+            }
+
+            100% {
+                transform: translateY(110vh)
+            }
+        }
+
+
+
+
+        .photo-float {
+            position: fixed;
+            width: 90px;
+            border-radius: 12px;
+            animation: fly 6s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fly {
+            0% {
+                opacity: 0;
+                transform: scale(.3);
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(-50vw + 100vw * var(--x)),
+                        calc(-50vh + 100vh * var(--y))) scale(1);
+            }
+        }
+
+        .center-love {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            text-align: center;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+
+        .photo-float {
+            z-index: 10;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .photo-float:active {
+            cursor: grabbing;
+        }
+
+        .photo-float {
+            position: fixed;
+            width: 90px;
+            border-radius: 12px;
+            z-index: 10;
+            touch-action: none;
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <section>
+        <h1>Para ti, mi amor ❤️</h1>
+
+        <p id="text">
+            Linda ❤️
+            Hoy no pudimos celebrar como queríamos,
+            pero quiero que sepas que te amo,
+            que eres mi persona favorita
+            y que cada día contigo vale más que cualquier fecha.
+        </p>
+
+
+        <div class="gallery">
+            <img src="photos/106.jpeg">
+            <img src="photos/102.jpeg">
+            <img src="photos/92.jpeg">
+            <img src="photos/88.jpeg">
+        </div>
+
+        <button id="btn" onclick="more()">Presiona aquí 💌</button>
+
+        <audio id="music" loop>
+            <source src="Karina.mp3" type="audio/mpeg">
+        </audio>
+
+    </section>
+
+    <!-- GSAP core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Drag -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+
+    <!-- Inercia -->
+    <script src="https://assets.codepen.io/16327/InertiaPlugin.min.js"></script>
+
+    <!-- Confetti romántico -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Touch helper -->
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+
+
+    <script>
+
+        gsap.registerPlugin(Draggable, InertiaPlugin);
+
+        const photos = [];
+
+        for (let i = 1; i <= 108; i++) {
+            photos.push(`photos/${i}.jpeg`);
+        }
+
+        setTimeout(() => {
+            document.getElementById("text").classList.add("show");
+        }, 800);
+
+        function more() {
+            const music = document.getElementById("music");
+            music.volume = 0.5;
+            music.play();
+
+
+            document.getElementById("btn").remove();
+
+            // overlay oscuro
+            const overlay = document.createElement("div");
+            overlay.className = "overlay";
+            document.body.appendChild(overlay);
+
+            confetti({
+                particleCount: 150,
+                spread: 180,
+                origin: { y: 0.6 }
+            });
+
+
+            // mensaje
+            const msg = document.createElement("div");
+            msg.className = "center-love";
+            msg.innerHTML = "Te amo Karina ❤️<br>Siempre contigo mi amor";
+            msg.style.zIndex = 20;
+            document.body.appendChild(msg);
+
+            // crear fotos flotantes
+            let count = 0;
+
+            const interval = setInterval(() => {
+
+                const img = document.createElement("img");
+                img.src = photos[Math.floor(Math.random() * photos.length)];
+                img.className = "photo-float";
+
+                const size = 90; // mismo ancho que en CSS
+
+                const x = Math.random() * (window.innerWidth - size);
+                const y = Math.random() * (window.innerHeight - size);
+
+                img.style.left = x + "px";
+                img.style.top = y + "px";
+
+                img.style.transform = `rotate(${(Math.random() * 30) - 15}deg)`;
+
+
+
+
+                document.body.appendChild(img);
+
+                // animación inicial
+                gsap.fromTo(img, {
+                    scale: .3,
+                    opacity: 0,
+                    duration: 1.5,
+                    ease: "back.out(1.7)"
+                }, {
+                    scale: 1,
+                    opacity: 1,
+                    x: (Math.random() - .5) * window.innerWidth,
+                    y: (Math.random() - .5) * window.innerHeight,
+                    duration: 2,
+                    ease: "power3.out"
+                });
+
+                // draggable real con inercia
+                Draggable.create(img, {
+                    type: "x,y",
+                    inertia: true,
+                    bounds: document.body
+                });
+
+
+                count++;
+
+                if (count > 35) clearInterval(interval);
+
+            }, 250);
+        }
+
+        // corazones
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (10 + Math.random() * 20) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+
+    </script>
+
+
+
+</body>
+
+</html>
